@@ -1,0 +1,187 @@
+<!DOCTYPE html> <!-- dit au navigateur que c'est une page HTML5 -->
+<html lang="fr"> <!-- la page est écrite en français -->
+<head> <!-- début des infos invisibles de la page -->
+<meta charset="UTF-8"> <!-- permet d'afficher les accents -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- adapte la page à la taille de l'écran -->
+<meta name="description" content="Portfolio d'Oliver Anderson, qui cherche un apprentissage d'informaticien en développement."> <!-- texte montré par les moteurs de recherche -->
+<title>Oliver Anderson – Portfolio</title> <!-- titre affiché dans l'onglet -->
+<link rel="stylesheet" href="style.css"> <!-- relie le fichier de style -->
+</head> <!-- fin des infos invisibles -->
+<body> <!-- début de ce qui s'affiche -->
+
+
+<header class="entete"> <!-- bandeau du haut -->
+  <a class="logo" href="#accueil">Oliver A.</a> <!-- nom qui ramène à l'accueil -->
+  <nav aria-label="Menu principal"> <!-- menu de navigation -->
+    <a href="#pourquoi">Pourquoi</a> <!-- lien vers la section Pourquoi -->
+    <a href="#projets">Projets</a> <!-- lien vers la section Projets -->
+    <a href="#parcours">Parcours</a> <!-- lien vers la section Parcours -->
+    <a href="#competences">Compétences</a> <!-- lien vers la section Compétences -->
+    <a href="#contact">Contact</a> <!-- lien vers la section Contact -->
+  </nav> <!-- fin du menu -->
+</header> <!-- fin du bandeau -->
+
+<main> <!-- contenu principal de la page -->
+
+<section class="accueil" id="accueil"> <!-- section d'accueil, dans un grand cadre coloré -->
+  <span class="forme forme1" aria-hidden="true"></span> <!-- décor : rond jaune -->
+  <span class="forme forme2" aria-hidden="true"></span> <!-- décor : carré corail -->
+  <span class="forme forme3" aria-hidden="true"></span> <!-- décor : rond menthe -->
+  <div class="accueil-texte"> <!-- bloc de texte de l'accueil -->
+    <h1>Salut, je suis Oliver ! <span class="main" aria-hidden="true">👋</span></h1> <!-- grand titre -->
+    <p class="phrase">Je cherche un apprentissage d'informaticien en développement, pour apprendre le métier que j'ai envie de faire.</p> <!-- phrase qui dit qui je suis et ce que je cherche -->
+    <a class="bouton" href="#projets">Voir mes projets</a> <!-- bouton vers les projets -->
+    <a class="bouton bouton-clair" href="#contact">Me contacter</a> <!-- bouton vers le contact -->
+    <p class="astuce">Astuce : clique sur la manette !</p> <!-- indice pour le petit jeu caché -->
+  </div> <!-- fin du bloc de texte -->
+  <div class="manette-zone"> <!-- zone qui contient la manette cliquable -->
+    <button class="manette-bouton" id="manette" type="button" aria-label="Manette de jeu : appuie pour gagner 100 XP"> <!-- bouton cliquable décrit pour les lecteurs d'écran -->
+      <svg class="manette" viewBox="0 0 200 120" aria-hidden="true"> <!-- dessin de la manette -->
+        <title>Dessin d'une manette de jeu vidéo avec une croix directionnelle et deux boutons</title> <!-- description du dessin -->
+        <rect x="10" y="20" width="180" height="80" rx="38" fill="#ff7a6b" stroke="#23304a" stroke-width="4"/> <!-- corps corail de la manette -->
+        <rect x="42" y="52" width="38" height="12" rx="4" fill="#23304a"/> <!-- barre horizontale de la croix -->
+        <rect x="55" y="39" width="12" height="38" rx="4" fill="#23304a"/> <!-- barre verticale de la croix -->
+        <circle cx="140" cy="48" r="9" fill="#ffd166" stroke="#23304a" stroke-width="3"/> <!-- bouton jaune du haut -->
+        <circle cx="158" cy="68" r="9" fill="#7be0ad" stroke="#23304a" stroke-width="3"/> <!-- bouton menthe du bas -->
+      </svg> <!-- fin du dessin -->
+    </button> <!-- fin du bouton -->
+    <span class="bonus" id="bonus" aria-live="polite"></span> <!-- message +100 XP -->
+  </div> <!-- fin de la zone manette -->
+</section> <!-- fin de l'accueil -->
+
+<section class="section" id="pourquoi"> <!-- section Pourquoi cette orientation -->
+  <h2>Pourquoi je veux devenir développeur</h2> <!-- titre de la section -->
+  <p>J'aime beaucoup la technologie et tout ce qui va avec. Ce que je préfère, c'est créer des programmes et développer des applications.</p> <!-- première raison -->
+  <p>Pendant mon stage à l'EPFL, ma partie préférée a été la programmation en Python et sur les cartes micro:bit. C'est là que j'ai vu que je voulais me former à ce métier.</p> <!-- raison liée au stage -->
+  <p>Quand je veux apprendre quelque chose, je cherche d'abord seul. Ensuite, je me fais aider si je suis bloqué. J'aime apprendre de nouveaux skills, et j'ai envie de le faire dans une vraie entreprise.</p> <!-- ma façon d'apprendre -->
+</section> <!-- fin de la section Pourquoi -->
+
+<section class="section" id="projets"> <!-- section Projets -->
+  <h2>Mes projets</h2> <!-- titre de la section -->
+  <p class="intro">Je débute, mais j'essaie des choses. Voici ce que j'ai déjà fait.</p> <!-- phrase d'introduction honnête -->
+
+  <div class="grille"> <!-- grille de cartes -->
+
+    <article class="carte vedette"> <!-- grande carte du site Grand Tour de Suisse -->
+    <div class="galerie" aria-label="Captures d'écran : Grand Tour de Suisse"> <!-- galerie interactive -->
+      <div class="scene"> <!-- zone de la grande image -->
+        <button type="button" class="fleche precedent" aria-label="Capture précédente">‹</button> <!-- image d'avant -->
+        <button type="button" class="agrandir" aria-label="Agrandir la capture"><img src="images/tour-suisse-bureau.jpg" alt="Grand Tour de Suisse sur ordinateur : carte de la Suisse avec un point par canton"></button> <!-- clic = plein écran -->
+        <button type="button" class="fleche suivant" aria-label="Capture suivante">›</button> <!-- image d'après -->
+      </div> <!-- fin de la scène -->
+      <div class="vignettes">
+        <button type="button" class="vignette" data-src="images/tour-suisse-bureau.jpg" data-alt="Grand Tour de Suisse sur ordinateur : carte de la Suisse avec un point par canton">Ordinateur</button> <!-- choix : Ordinateur -->
+        <button type="button" class="vignette" data-src="images/tour-suisse-telephone.jpg" data-alt="Grand Tour de Suisse sur téléphone">Téléphone</button> <!-- choix : Téléphone -->
+      </div> <!-- fin des choix -->
+    </div> <!-- fin de la galerie -->
+    <div class="vedette-texte"> <!-- texte à côté de l'image -->
+      <h3><span class="icone" aria-hidden="true">🗺️</span>Grand Tour de Suisse</h3> <!-- titre du projet -->
+      <p class="etiquette">Site internet, fait avec l'aide de l'IA</p> <!-- outil utilisé -->
+      <p>Un carnet de voyage interactif : une carte de la Suisse avec un point par canton, pour garder des photos et des notes de route.</p> <!-- description -->
+      <a class="bouton" href="https://github.com/oli-ver2011/tour-suisse.github.io">Voir le code sur GitHub</a> <!-- lien vers le dépôt -->
+    </div> <!-- fin du texte -->
+  </article> <!-- fin de la grande carte -->
+
+    <article class="carte"> <!-- carte : jeu de donjon -->
+      <h3><span class="icone" aria-hidden="true">🐉</span>Jeu de donjon en ASCII art</h3> <!-- titre de la carte -->
+      <p class="etiquette">Python</p> <!-- langage utilisé -->
+      <p>Un petit jeu d'histoire dans le terminal, avec des dessins faits de lettres et de symboles.</p> <!-- description -->
+    </article> <!-- fin de la carte -->
+
+    <article class="carte"> <!-- carte : calculatrice -->
+      <h3><span class="icone" aria-hidden="true">🧮</span>Calculatrice</h3> <!-- titre de la carte -->
+      <p class="etiquette">Python</p> <!-- langage utilisé -->
+      <p>Un de mes premiers programmes en Python : une calculatrice qui fait des opérations.</p> <!-- description -->
+    </article> <!-- fin de la carte -->
+
+    <article class="carte vedette"> <!-- carte : app de magie -->
+      <div class="galerie portrait" aria-label="Captures d'écran : Magic Os"> <!-- galerie de l'app mobile -->
+        <div class="scene"> <!-- grande image -->
+          <button type="button" class="fleche precedent" aria-label="Capture précédente">‹</button> <!-- image d'avant -->
+          <button type="button" class="agrandir" aria-label="Agrandir la capture"><img src="images/magic-os-1.jpg" alt="App Magic Os : écran d'accueil avec la recherche, 28 tours et les catégories"></button> <!-- clic = plein écran -->
+          <button type="button" class="fleche suivant" aria-label="Capture suivante">›</button> <!-- image d'après -->
+        </div> <!-- fin grande image -->
+        <div class="vignettes">
+          <button type="button" class="vignette" data-src="images/magic-os-1.jpg" data-alt="App Magic Os : écran d'accueil avec la recherche, 28 tours et les catégories">Accueil</button> <!-- choix : Accueil -->
+          <button type="button" class="vignette" data-src="images/magic-os-2.jpg" data-alt="App Magic Os : fiche d'un tour avec sa description, ses étiquettes, sa durée et sa difficulté">Fiche d'un tour</button> <!-- choix : Fiche d'un tour -->
+        </div> <!-- fin des choix -->
+      </div> <!-- fin de la galerie -->
+      <div class="vedette-texte"> <!-- texte -->
+      <h3><span class="icone" aria-hidden="true">🪄</span>Magic Os, mon répertoire de magie</h3> <!-- titre de la carte -->
+      <p class="etiquette">App mobile, faite avec l'aide de l'IA</p> <!-- outil utilisé -->
+      <p>J'ai vu une app comme ça sur internet, mais elle était payante. J'ai voulu la refaire moi-même. Je ne sais pas encore coder des apps mobiles, alors j'ai utilisé l'IA (Claude, onspace.ai) pour m'aider.</p> <!-- description honnête -->
+    </div> <!-- fin du texte -->
+    </article> <!-- fin de la carte -->
+
+    <article class="carte"> <!-- carte : pages web -->
+      <h3><span class="icone" aria-hidden="true">🌐</span>Pages web</h3> <!-- titre de la carte -->
+      <p class="etiquette">HTML, CSS</p> <!-- langages utilisés -->
+      <p>J'ai créé des pages internet en HTML et CSS. J'ai aussi fait un site avec l'aide de l'IA.</p> <!-- description -->
+    </article> <!-- fin de la carte -->
+
+    <article class="carte"> <!-- carte : jeux Scratch -->
+      <h3><span class="icone" aria-hidden="true">🎮</span>Jeux sur Scratch</h3> <!-- titre de la carte -->
+      <p class="etiquette">Scratch</p> <!-- outil utilisé -->
+      <p>J'ai fait plusieurs jeux avec du code visuel. C'est là que j'ai commencé à comprendre la logique d'un programme.</p> <!-- description -->
+    </article> <!-- fin de la carte -->
+
+  </div> <!-- fin de la grille -->
+</section> <!-- fin de la section Projets -->
+
+<section class="section" id="parcours"> <!-- section Stages et parcours -->
+  <h2>Stages et parcours</h2> <!-- titre de la section -->
+  <article class="carte carte-large"> <!-- carte du stage -->
+    <h3><span class="icone" aria-hidden="true">🔬</span>Stage à l'EPFL, domaine informatique</h3> <!-- titre du stage -->
+    <p class="etiquette">Vendredi 19 juin 2026</p> <!-- date du stage -->
+    <p>Pendant cette journée, j'ai installé Linux, fait des petits challenges de sécurité et de hacking, et monté un PC. L'après-midi, on a fait un escape game et on a codé sur des cartes micro:bit, puis en Python.</p> <!-- ce que j'ai fait -->
+    <p>J'ai adoré le Python et les micro:bit. J'ai moins aimé les challenges et l'installation de Linux, mais j'ai appris que je préfère programmer.</p> <!-- ce que j'ai aimé ou moins aimé -->
+  </article> <!-- fin de la carte -->
+  <article class="carte carte-large"> <!-- carte de la situation actuelle -->
+    <h3><span class="icone" aria-hidden="true">📍</span>Aujourd'hui</h3> <!-- titre de la carte -->
+    <p>Je suis en 11e VG. Je parle anglais et français.</p> <!-- situation et langues -->
+  </article> <!-- fin de la carte -->
+</section> <!-- fin de la section Parcours -->
+
+<section class="section panneau panneau-jaune" id="competences"> <!-- section Compétences -->
+  <h2>Mes compétences</h2> <!-- titre de la section -->
+  <p class="intro">Je débute partout. Voici mon niveau, sur 5, comme dans un jeu.</p> <!-- explication des niveaux -->
+  <ul class="niveaux"> <!-- liste des compétences -->
+    <li> <!-- compétence Python -->
+      <span class="nom">Python</span> <!-- nom -->
+      <div class="barre" role="img" aria-label="Python : niveau 2 sur 5"><span style="--n:2"></span></div> <!-- barre de niveau 2 -->
+    </li> <!-- fin Python -->
+    <li> <!-- compétence HTML et CSS -->
+      <span class="nom">HTML et CSS</span> <!-- nom -->
+      <div class="barre" role="img" aria-label="HTML et CSS : niveau 2 sur 5"><span style="--n:2"></span></div> <!-- barre de niveau 2 -->
+    </li> <!-- fin HTML et CSS -->
+    <li> <!-- compétence Scratch -->
+      <span class="nom">Scratch</span> <!-- nom -->
+      <div class="barre" role="img" aria-label="Scratch : niveau 4 sur 5"><span style="--n:4"></span></div> <!-- barre de niveau 4 -->
+    </li> <!-- fin Scratch -->
+    <li> <!-- compétence micro:bit -->
+      <span class="nom">micro:bit</span> <!-- nom -->
+      <div class="barre" role="img" aria-label="micro:bit : niveau 1 sur 5"><span style="--n:1"></span></div> <!-- barre de niveau 1 -->
+    </li> <!-- fin micro:bit -->
+  </ul> <!-- fin de la liste -->
+</section> <!-- fin de la section Compétences -->
+
+<section class="section panneau panneau-corail" id="contact"> <!-- section Contact -->
+  <h2>Me contacter</h2> <!-- titre de la section -->
+  <p>Si mon profil vous intéresse, je serais très content de vous rencontrer.</p> <!-- invitation à me rencontrer -->
+  <p><a class="bouton" href="mailto:oliverandersonsuisse@gmail.com">oliverandersonsuisse@gmail.com</a></p> <!-- bouton pour écrire un mail -->
+  <p><a class="bouton bouton-clair" href="https://github.com/oli-ver2011">Mon GitHub : oli-ver2011</a></p> <!-- bouton vers mon GitHub -->
+  <div class="badge" id="badge" role="status"> <!-- badge caché au départ -->
+    <span class="badge-texte" id="badgeTexte"></span> <!-- texte rempli par le JavaScript -->
+  </div> <!-- fin du badge -->
+</section> <!-- fin de la section Contact -->
+
+</main> <!-- fin du contenu principal -->
+
+
+<dialog id="zoom" aria-label="Capture agrandie"> <!-- fenêtre plein écran -->
+  <form method="dialog"><button class="bouton fermer">Fermer</button></form> <!-- bouton fermer -->
+  <img alt=""> <!-- image agrandie -->
+</dialog> <!-- fin de la fenêtre -->
+<script src="script.js"></script> <!-- charge le fichier JavaScript -->
+</body> <!-- fin de ce qui s'affiche -->
+</html> <!-- fin de la page -->

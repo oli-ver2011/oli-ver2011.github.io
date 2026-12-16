@@ -1,0 +1,211 @@
+:root { /* variables de couleurs et de tailles, faciles à changer */
+  --creme: #fbf7f0; /* fond de la page */
+  --bleu-fonce: #23304a; /* couleur du texte et des contours */
+  --corail: #ff7a6b; /* couleur d'accent chaude */
+  --ciel: #6cb8e6; /* couleur d'accent bleue */
+  --jaune: #ffd166; /* couleur d'accent jaune */
+  --menthe: #7be0ad; /* couleur d'accent verte */
+  --blanc: #ffffff; /* fond des cartes */
+  --rayon: 20px; /* arrondi des coins */
+  --ombre: 5px 5px 0 var(--bleu-fonce); /* ombre dure façon jeu vidéo */
+  --police: "Trebuchet MS", "Segoe UI", Roboto, system-ui, sans-serif; /* police arrondie et lisible */
+} /* fin des variables */
+
+* { box-sizing: border-box; } /* les tailles incluent les marges internes */
+html { scroll-behavior: smooth; scroll-padding-top: 70px; } /* défilement doux, sans cacher les titres */
+body { margin: 0; font-family: var(--police); color: var(--bleu-fonce); line-height: 1.6; font-size: 1.05rem; background-color: var(--creme); background-image: radial-gradient(rgba(35, 48, 74, 0.15) 1.5px, transparent 1.5px); background-size: 24px 24px; } /* style général avec fond à petits points */
+a { color: inherit; } /* les liens gardent la couleur du texte */
+:focus-visible { outline: 3px solid var(--bleu-fonce); outline-offset: 3px; } /* contour visible quand on navigue au clavier */
+
+
+.entete { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 10px 5%; background: var(--jaune); border-bottom: 3px solid var(--bleu-fonce); } /* bandeau jaune qui reste en haut */
+.logo { font-weight: bold; font-size: 1.3rem; text-decoration: none; } /* nom en gras */
+nav { display: flex; flex-wrap: wrap; gap: 4px 12px; } /* liens du menu côte à côte */
+nav a { text-decoration: none; padding: 6px 10px; font-weight: bold; border-radius: 999px; } /* liens du menu en forme de pilule */
+nav a:hover { background: var(--bleu-fonce); color: var(--jaune); } /* le lien s'inverse au survol */
+
+main { max-width: 960px; margin: 0 auto; padding: 0 5% 40px; } /* contenu centré */
+.section { padding: 40px 0 16px; } /* espace autour de chaque section */
+h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.1; margin: 0 0 16px; } /* grand titre qui s'adapte à l'écran */
+h2 { display: inline-block; font-size: clamp(1.4rem, 4vw, 2rem); margin: 0 0 18px; padding: 4px 16px; background: var(--ciel); border: 3px solid var(--bleu-fonce); border-radius: 14px; box-shadow: var(--ombre); transform: rotate(-1.5deg); } /* titres en étiquettes penchées */
+h3 { margin: 0 0 6px; font-size: 1.2rem; } /* titres des cartes */
+p { max-width: 65ch; } /* lignes pas trop longues */
+.intro { margin-top: 0; } /* pas d'espace au-dessus des introductions */
+
+.accueil { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; margin-top: 32px; padding: 36px 24px; background: var(--ciel); border: 3px solid var(--bleu-fonce); border-radius: 28px; box-shadow: 8px 8px 0 var(--bleu-fonce); } /* grand cadre bleu pour l'accueil */
+.accueil-texte { position: relative; flex: 1 1 300px; z-index: 1; } /* le texte passe devant les formes */
+.phrase { font-size: 1.2rem; } /* phrase d'accueil un peu plus grande */
+.astuce { margin: 12px 0 0; font-weight: bold; } /* petit indice pour le jeu caché */
+.forme { position: absolute; border: 3px solid var(--bleu-fonce); z-index: 0; animation: flotte 5s ease-in-out infinite; } /* formes décoratives qui flottent */
+.forme1 { width: 70px; height: 70px; top: 14px; right: 18px; background: var(--jaune); border-radius: 50%; } /* rond jaune en haut à droite */
+.forme2 { width: 46px; height: 46px; bottom: 18px; left: 16px; background: var(--corail); border-radius: 10px; animation-delay: 1s; } /* carré corail en bas à gauche */
+.forme3 { width: 34px; height: 34px; bottom: 50px; right: 40%; background: var(--menthe); border-radius: 50%; animation-delay: 2s; } /* petit rond menthe */
+.manette-zone { position: relative; z-index: 1; flex: 0 1 280px; text-align: center; } /* zone de la manette */
+.manette-bouton { display: block; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; animation: flotte 3s ease-in-out infinite; } /* le bouton est invisible, seul le dessin se voit */
+.manette-bouton { pointer-events: none; } /* la zone vide autour du dessin ne réagit plus aux clics */
+.manette rect, .manette circle { pointer-events: auto; cursor: pointer; } /* seules les formes de la manette réagissent au clic */
+.manette { width: 100%; height: auto; filter: drop-shadow(6px 6px 0 var(--bleu-fonce)); } /* dessin avec ombre dure */
+.bonus { display: block; min-height: 1.8rem; font-weight: bold; font-size: 1.3rem; } /* place du message +100 XP */
+.bonus.pop { animation: monte 1s ease-out forwards; } /* le message monte et disparaît */
+
+.bouton { display: inline-block; margin: 6px 8px 6px 0; padding: 12px 20px; background: var(--corail); color: var(--bleu-fonce); font-weight: bold; text-decoration: none; border: 3px solid var(--bleu-fonce); border-radius: 999px; box-shadow: 4px 4px 0 var(--bleu-fonce); overflow-wrap: anywhere; transition: transform 0.15s, box-shadow 0.15s; } /* boutons arrondis */
+.bouton-clair { background: var(--jaune); } /* variante jaune */
+.bouton:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--bleu-fonce); } /* le bouton se soulève au survol */
+
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; } /* cartes en grille qui s'adapte à l'écran */
+.carte { background: var(--blanc); border: 3px solid var(--bleu-fonce); border-top: 14px solid var(--corail); border-radius: var(--rayon); padding: 18px; box-shadow: var(--ombre); transition: transform 0.2s; } /* cartes avec bandeau de couleur */
+.grille .carte:nth-child(4n+2) { border-top-color: var(--ciel); } /* 2e carte : bandeau bleu */
+.grille .carte:nth-child(4n+3) { border-top-color: var(--jaune); } /* 3e carte : bandeau jaune */
+.grille .carte:nth-child(4n+4) { border-top-color: var(--menthe); } /* 4e carte : bandeau vert */
+.carte p { margin: 6px 0 0; } /* espace dans les cartes */
+.carte-large { margin-bottom: 22px; border-top-color: var(--ciel); } /* cartes pleine largeur espacées */
+.etiquette { display: inline-block; background: var(--menthe); padding: 2px 10px; border: 2px solid var(--bleu-fonce); border-radius: 999px; font-size: 0.9rem; font-weight: bold; } /* petite étiquette verte */
+
+.panneau { margin: 40px 0; padding: 28px 22px; border: 3px solid var(--bleu-fonce); border-radius: 28px; box-shadow: 8px 8px 0 var(--bleu-fonce); } /* grands panneaux colorés */
+.panneau-jaune { background: var(--jaune); } /* panneau des compétences */
+.panneau-corail { background: var(--corail); } /* panneau du contact */
+.panneau h2 { background: var(--creme); } /* les titres restent bien lisibles dans les panneaux */
+.panneau-corail .bouton { background: var(--creme); } /* boutons crème sur fond corail */
+.panneau-corail .bouton-clair { background: var(--ciel); } /* bouton bleu pour GitHub */
+
+.niveaux { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; } /* liste sans puces */
+.niveaux li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; } /* nom et barre alignés */
+.nom { flex: 0 0 120px; font-weight: bold; } /* largeur fixe pour le nom */
+.barre { flex: 1 1 200px; height: 24px; background: var(--blanc); border: 3px solid var(--bleu-fonce); border-radius: 999px; overflow: hidden; } /* cadre de la barre */
+.barre span { display: block; height: 100%; width: calc(var(--n) * 20%); background: repeating-linear-gradient(45deg, var(--corail) 0 10px, var(--menthe) 10px 20px); transition: width 1s ease-out; } /* remplissage rayé : 20 % par niveau */
+.pret .barre span { width: 0; } /* si le JavaScript marche, les barres démarrent vides */
+.pret .remplies .barre span { width: calc(var(--n) * 20%); } /* puis se remplissent quand la section est visible */
+
+.badge { margin-top: 20px; padding: 12px 18px; max-width: 340px; background: var(--jaune); border: 3px solid var(--bleu-fonce); border-radius: var(--rayon); box-shadow: var(--ombre); font-weight: bold; opacity: 0; transform: translateY(10px); transition: opacity 0.4s, transform 0.4s; } /* badge invisible au départ */
+.badge.visible { opacity: 1; transform: none; } /* badge visible quand on ajoute la classe */
+
+
+@keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } } /* mouvement de haut en bas */
+@keyframes monte { 0% { opacity: 1; transform: translateY(10px); } 100% { opacity: 0; transform: translateY(-30px); } } /* message qui monte et disparaît */
+
+@media (max-width: 520px) { /* règles pour les petits écrans de téléphone */
+  body { font-size: 1rem; } /* texte un peu plus petit */
+  .entete { position: static; } /* le bandeau ne reste plus collé en haut */
+  .nom { flex-basis: 100%; } /* le nom prend toute la ligne */
+  .accueil, .panneau { box-shadow: 5px 5px 0 var(--bleu-fonce); } /* ombres plus petites */
+} /* fin des règles téléphone */
+
+@media (prefers-reduced-motion: reduce) { /* pour ceux qui n'aiment pas les animations */
+  html { scroll-behavior: auto; } /* pas de défilement animé */
+  * { transition: none !important; animation: none !important; } /* on coupe les animations */
+} /* fin des règles sans animation */
+
+
+.grille { gap: 24px; } /* plus d'espace entre les cartes, pour plus de clarté */
+.carte p { font-size: 1rem; } /* texte des cartes bien lisible */
+.icone { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; margin-right: 8px; background: var(--creme); border: 2px solid var(--bleu-fonce); border-radius: 50%; font-size: 1.1rem; } /* petit rond avec un emoji */
+.carte:hover, .pret .carte.revele:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--bleu-fonce); } /* la carte se soulève au survol */
+nav a.actif { background: var(--bleu-fonce); color: var(--jaune); } /* lien de la section où je suis */
+.main { display: inline-block; transform-origin: 70% 70%; animation: salue 2.2s ease-in-out 1s 2; } /* la main salue deux fois */
+
+.accueil-texte > * { animation: apparait 0.7s ease-out both; } /* les éléments de l'accueil arrivent un par un */
+.accueil-texte > :nth-child(2) { animation-delay: 0.15s; } /* la phrase arrive en 2e */
+.accueil-texte > :nth-child(3) { animation-delay: 0.3s; } /* le 1er bouton arrive en 3e */
+.accueil-texte > :nth-child(4) { animation-delay: 0.4s; } /* le 2e bouton arrive en 4e */
+.accueil-texte > :nth-child(5) { animation-delay: 0.55s; } /* l'astuce arrive en dernier */
+
+.pret .a-reveler { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; transition-delay: var(--retard, 0s); } /* éléments cachés avant d'être vus */
+.pret .a-reveler.revele { opacity: 1; transform: none; transition: opacity 0.6s ease-out, transform 0.2s, box-shadow 0.2s; transition-delay: 0s; } /* ils apparaissent quand on arrive dessus */
+.badge.visible { animation: rebond 0.7s ease-out; } /* le badge fait un petit rebond */
+
+.confetti { position: absolute; left: 50%; top: 40%; width: 12px; height: 12px; border: 2px solid var(--bleu-fonce); border-radius: 50%; pointer-events: none; animation: explose 0.9s ease-out forwards; } /* petits ronds qui explosent */
+
+@keyframes apparait { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } } /* arrive du bas en devenant visible */
+@keyframes salue { 0%, 60%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } } /* mouvement de la main */
+@keyframes rebond { 0% { transform: scale(0.6); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } } /* grossit puis se calme */
+@keyframes explose { from { opacity: 1; transform: translate(0, 0) scale(1); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4); } } /* le confetti part dans une direction */
+
+.vedette { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; border-top-color: var(--menthe); } /* grande carte : image puis texte, en colonne sur téléphone */
+.vedette-image, .vedette-image img { display: block; width: 100%; height: auto; } /* l'image prend toute la largeur disponible */
+.vedette-image img { border: 3px solid var(--bleu-fonce); border-radius: 14px; } /* contour arrondi autour de la capture */
+.vedette-texte p { margin-top: 8px; } /* espace dans le texte de la grande carte */
+
+@media (min-width: 700px) { /* règles pour les écrans moyens et grands */
+  main { max-width: 1100px; padding: 0 4% 48px; } /* la page est plus large */
+  .entete { padding: 12px 4%; } /* le bandeau suit la largeur */
+  .section { padding-top: 56px; } /* plus d'air entre les sections */
+  .vedette { flex-direction: column; } /* image au-dessus, sur toute la largeur, pour qu'elle soit la plus grande possible */
+  .vedette-texte { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; } /* texte organisé sur une ligne large */
+  .vedette-texte h3 { flex: 1 1 100%; font-size: 1.5rem; } /* le titre prend toute la ligne */
+  .vedette-texte p { flex: 1 1 300px; margin: 0; } /* description à côté du bouton */
+  .grille { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } /* cartes plus larges */
+} /* fin des règles écrans moyens et grands */
+
+@media (min-width: 1200px) { /* règles pour les très grands écrans */
+  main { max-width: 1400px; padding: 0 3% 56px; } /* la page prend encore plus de place */
+  body { font-size: 1.15rem; } /* texte un peu plus grand */
+  .accueil { padding: 56px 48px; } /* l'accueil est plus spacieux */
+  .manette-zone { flex-basis: 340px; } /* la manette est plus grande */
+} /* fin des règles très grands écrans */
+.vedette-texte .etiquette { flex: 0 0 auto; margin: 0; } /* l'étiquette garde sa taille normale */
+
+/* --- galerie interactive et grands écrans --- */
+[hidden] { display: none !important; } /* ce qui est caché reste caché */
+html { scroll-padding-top: 100px; } /* les titres ne passent plus sous le menu */
+.carte.vedette:hover, .pret .carte.vedette.revele:hover { transform: none; box-shadow: var(--ombre); } /* la galerie ne bouge pas sous la souris */
+.galerie { min-width: 0; } /* évite de dépasser */
+.scene { position: relative; display: flex; height: clamp(240px, 50vw, 72vh); background: var(--creme); border: 3px solid var(--bleu-fonce); border-radius: 14px; overflow: hidden; } /* cadre de l'image */
+.agrandir { flex: 1; min-width: 0; min-height: 0; padding: 12px; border: 0; background: none; cursor: zoom-in; } /* image cliquable */
+.agrandir img { width: 100%; height: 100%; object-fit: contain; animation: apparait 0.3s; } /* image entière */
+.fleche { position: absolute; top: 50%; translate: 0 -50%; z-index: 1; width: 46px; height: 46px; border: 3px solid var(--bleu-fonce); border-radius: 50%; background: var(--jaune); color: var(--bleu-fonce); font-size: 1.6rem; line-height: 1; box-shadow: 3px 3px 0 var(--bleu-fonce); cursor: pointer; } /* flèches */
+.precedent { left: 10px; } /* flèche gauche */
+.suivant { right: 10px; } /* flèche droite */
+.vignettes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; } /* choix des images */
+.vignette { padding: 6px 16px; border: 3px solid var(--bleu-fonce); border-radius: 999px; background: var(--blanc); color: var(--bleu-fonce); font: inherit; font-weight: bold; cursor: pointer; } /* un choix */
+.vignette[aria-pressed="true"] { background: var(--menthe); box-shadow: 3px 3px 0 var(--bleu-fonce); } /* choix actif */
+dialog { width: 96vw; height: 94vh; max-width: none; max-height: none; padding: 16px; background: var(--creme); border: 3px solid var(--bleu-fonce); border-radius: var(--rayon); } /* plein écran */
+dialog::backdrop { background: rgba(35, 48, 74, 0.85); } /* fond sombre */
+dialog > img { display: block; width: 100%; height: calc(100% - 70px); object-fit: contain; } /* image agrandie */
+.fermer { float: right; font: inherit; font-weight: bold; cursor: pointer; } /* bouton fermer */
+@media (min-width: 1200px) { main { max-width: 1800px; } } /* plus de place sur les grands écrans */
+@media (min-width: 1200px) { /* grands écrans : on remplit la largeur */
+  #pourquoi, #parcours { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); column-gap: 32px; align-items: start; } /* textes et cartes côte à côte */
+  #pourquoi h2, #parcours h2 { grid-column: 1 / -1; justify-self: start; } /* le titre sur sa ligne */
+} /* fin */
+.forme2 { left: auto; right: 24px; bottom: 18px; } /* carré rouge à droite, loin du texte */
+.forme3 { right: 100px; bottom: 24px; } /* rond vert à côté du carré */
+.agrandir { position: relative; } /* pour placer le message au centre */
+
+/* --- captures qui se déplient --- */
+.voir { justify-self: start; align-self: flex-start; font: inherit; font-weight: bold; cursor: pointer; margin: 0; } /* bouton pour ouvrir */
+.pli { display: grid; grid-template-rows: 0fr; margin-top: -16px; opacity: 0; visibility: hidden; transition: grid-template-rows 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s, margin 0.7s, visibility 0.7s; } /* fermé : aucune place */
+.pli-contenu { min-height: 0; overflow: hidden; } /* cache ce qui dépasse */
+.pli .galerie { padding: 0 6px 6px 0; transform: translateY(-20px) scale(0.98); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); } /* galerie un peu plus haut */
+.pli.ouvert { grid-template-rows: 1fr; margin-top: 0; opacity: 1; visibility: visible; } /* ouvert : la place se crée */
+.pli.ouvert .galerie { transform: none; } /* la galerie glisse à sa place */
+/* --- Tour de Suisse : même taille que les autres cartes --- */
+.grille .vedette { margin: 0; gap: 12px; } /* carte normale */
+.grille .vedette.large { grid-column: 1 / -1; } /* pleine largeur seulement quand les captures sont ouvertes */
+.grille .vedette-texte { order: -1; display: block; } /* texte en haut, comme les autres */
+.grille .vedette-texte h3 { font-size: 1.2rem; } /* titre de même taille */
+.grille .vedette-texte p { margin: 6px 0 0; } /* mêmes espaces */
+.grille .voir, .grille .vedette-texte .bouton { padding: 8px 14px; font-size: 0.95rem; } /* boutons plus petits */
+.grille .pli { margin-top: -12px; } /* fermé : aucune place */
+.grille .pli.ouvert { margin-top: 0; } /* ouvert */
+.grille { grid-auto-flow: dense; } /* pas de trou quand une carte s'élargit */
+.portrait .scene { height: min(75vh, 680px); } /* plus haut pour les écrans de téléphone */
+@media (max-width: 600px) { .portrait .fleche { display: none; } } /* téléphone : les flèches ne cachent plus l’image */
+/* --- animations douces --- */
+:root { --doux: cubic-bezier(0.22, 1, 0.36, 1); } /* démarre vite, finit en douceur */
+.bouton, .vignette, .fleche, nav a { transition: transform 0.45s var(--doux), box-shadow 0.45s var(--doux), background-color 0.35s, color 0.35s; } /* boutons et liens */
+.vignette:hover { transform: translateY(-2px); } /* le choix se soulève */
+.fleche:hover { transform: scale(1.1); } /* la flèche grossit */
+.bouton:active, .vignette:active, .fleche:active { transform: scale(0.95); } /* effet d'appui */
+.carte { transition: transform 0.45s var(--doux), box-shadow 0.45s var(--doux); } /* cartes */
+.pret .a-reveler { transition: opacity 0.9s var(--doux), transform 0.9s var(--doux); } /* apparition en défilant */
+.pret .a-reveler.revele { transition: opacity 0.9s var(--doux), transform 0.45s var(--doux), box-shadow 0.45s var(--doux); } /* après apparition */
+.barre span { transition: width 1.4s var(--doux); } /* barres de niveau */
+dialog { opacity: 0; transform: scale(0.94); transition: opacity 0.4s, transform 0.5s var(--doux), overlay 0.5s allow-discrete, display 0.5s allow-discrete; } /* plein écran fermé */
+dialog[open] { opacity: 1; transform: none; } /* plein écran ouvert */
+@starting-style { dialog[open] { opacity: 0; transform: scale(0.94); } } /* point de départ à l'ouverture */
+dialog::backdrop { transition: opacity 0.5s, overlay 0.5s allow-discrete, display 0.5s allow-discrete; opacity: 0; } /* fond fermé */
+dialog[open]::backdrop { opacity: 1; } /* fond ouvert */
+@starting-style { dialog[open]::backdrop { opacity: 0; } } /* départ du fond */
+::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: var(--doux); } /* les cartes glissent */
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: none; object-position: top left; overflow: clip; } /* le texte ne s'étire pas */
+.entete { view-transition-name: entete; } /* le menu reste au-dessus */
