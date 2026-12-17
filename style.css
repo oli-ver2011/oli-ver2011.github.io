@@ -45,8 +45,6 @@ p { max-width: 65ch; } /* lignes pas trop longues */
 .manette-bouton { pointer-events: none; } /* la zone vide autour du dessin ne réagit plus aux clics */
 .manette rect, .manette circle { pointer-events: auto; cursor: pointer; } /* seules les formes de la manette réagissent au clic */
 .manette { width: 100%; height: auto; filter: drop-shadow(6px 6px 0 var(--bleu-fonce)); } /* dessin avec ombre dure */
-.bonus { display: block; min-height: 1.8rem; font-weight: bold; font-size: 1.3rem; } /* place du message +100 XP */
-.bonus.pop { animation: monte 1s ease-out forwards; } /* le message monte et disparaît */
 
 .bouton { display: inline-block; margin: 6px 8px 6px 0; padding: 12px 20px; background: var(--corail); color: var(--bleu-fonce); font-weight: bold; text-decoration: none; border: 3px solid var(--bleu-fonce); border-radius: 999px; box-shadow: 4px 4px 0 var(--bleu-fonce); overflow-wrap: anywhere; transition: transform 0.15s, box-shadow 0.15s; } /* boutons arrondis */
 .bouton-clair { background: var(--jaune); } /* variante jaune */
@@ -81,7 +79,6 @@ p { max-width: 65ch; } /* lignes pas trop longues */
 
 
 @keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } } /* mouvement de haut en bas */
-@keyframes monte { 0% { opacity: 1; transform: translateY(10px); } 100% { opacity: 0; transform: translateY(-30px); } } /* message qui monte et disparaît */
 
 @media (max-width: 520px) { /* règles pour les petits écrans de téléphone */
   body { font-size: 1rem; } /* texte un peu plus petit */
@@ -113,7 +110,7 @@ nav a.actif { background: var(--bleu-fonce); color: var(--jaune); } /* lien de l
 .pret .a-reveler.revele { opacity: 1; transform: none; transition: opacity 0.6s ease-out, transform 0.2s, box-shadow 0.2s; transition-delay: 0s; } /* ils apparaissent quand on arrive dessus */
 .badge.visible { animation: rebond 0.7s ease-out; } /* le badge fait un petit rebond */
 
-.confetti { position: absolute; left: 50%; top: 40%; width: 12px; height: 12px; border: 2px solid var(--bleu-fonce); border-radius: 50%; pointer-events: none; animation: explose 0.9s ease-out forwards; } /* petits ronds qui explosent */
+.confetti { position: absolute; left: 50%; top: 75px; width: 12px; height: 12px; border: 2px solid var(--bleu-fonce); border-radius: 50%; pointer-events: none; animation: explose 0.9s ease-out forwards; } /* petits ronds qui explosent */
 
 @keyframes apparait { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } } /* arrive du bas en devenant visible */
 @keyframes salue { 0%, 60%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } } /* mouvement de la main */
@@ -209,3 +206,37 @@ dialog[open]::backdrop { opacity: 1; } /* fond ouvert */
 ::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: var(--doux); } /* les cartes glissent */
 ::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: none; object-position: top left; overflow: clip; } /* le texte ne s'étire pas */
 .entete { view-transition-name: entete; } /* le menu reste au-dessus */
+
+/* --- Pokémon surprise --- */
+.pokemon { position: relative; margin: 0; min-height: 180px; } /* place réservée pour que la page ne saute pas */
+.pokemon img { display: block; width: 150px; height: 150px; margin: 0 auto; object-fit: contain; } /* image centrée */
+.pokemon figcaption { font-weight: bold; } /* nom en gras */
+
+/* --- adaptation aux téléphones --- */
+img, svg { max-width: 100%; } /* rien ne dépasse de l'écran */
+h1, h2, h3, p { overflow-wrap: break-word; } /* les longs mots passent à la ligne */
+@media (max-width: 520px) { /* téléphones */
+  .entete { justify-content: center; padding: 8px 3%; } /* bandeau compact */
+  nav { justify-content: center; gap: 0 2px; } /* menu centré */
+  nav a { padding: 8px; font-size: 0.9rem; } /* liens plus petits mais faciles à toucher */
+  main { padding: 0 4% 32px; } /* marges plus fines */
+  h1 { font-size: clamp(1.5rem, 8vw, 2.6rem); } /* titre adapté à la largeur */
+  .accueil { margin-top: 18px; padding: 28px 16px; text-align: center; } /* accueil centré */
+  .accueil-texte { flex-basis: 100%; } /* le texte prend toute la largeur */
+  .forme1 { width: 28px; height: 28px; top: 6px; right: 8px; } /* petit rond qui ne cache pas le titre */
+  .forme2, .forme3 { display: none; } /* moins de décor */
+  .manette-zone { flex: 1 1 100%; max-width: 300px; } /* manette centrée */
+  .panneau { padding: 22px 14px; } /* plus de place dans les panneaux */
+  .carte { padding: 14px; } /* plus de place dans les cartes */
+} /* fin des téléphones */
+@media (max-width: 340px) { /* très petits téléphones */
+  nav a { padding: 7px 6px; font-size: 0.82rem; } /* menu plus serré */
+  .accueil { padding: 24px 10px; } /* marges minimales */
+  .bouton { padding: 10px 14px; } /* boutons plus petits */
+} /* fin des très petits */
+@media (orientation: landscape) and (max-height: 500px) { /* téléphone couché */
+  .entete { position: static; } /* le bandeau ne cache pas l'écran */
+  .accueil { margin-top: 16px; padding: 20px; } /* accueil plus bas */
+  .forme1 { width: 28px; height: 28px; top: 6px; right: 8px; } /* rond discret */
+  .scene, .portrait .scene { height: 80vh; } /* les captures tiennent à l'écran */
+} /* fin du mode couché */

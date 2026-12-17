@@ -35,7 +35,7 @@
     <p class="astuce">Astuce : clique sur la manette !</p> <!-- indice pour le petit jeu caché -->
   </div> <!-- fin du bloc de texte -->
   <div class="manette-zone"> <!-- zone qui contient la manette cliquable -->
-    <button class="manette-bouton" id="manette" type="button" aria-label="Manette de jeu : appuie pour gagner 100 XP"> <!-- bouton cliquable décrit pour les lecteurs d'écran -->
+    <button class="manette-bouton" id="manette" type="button" aria-label="Manette de jeu : appuie pour faire apparaître un Pokémon"> <!-- bouton cliquable décrit pour les lecteurs d'écran -->
       <svg class="manette" viewBox="0 0 200 120" aria-hidden="true"> <!-- dessin de la manette -->
         <title>Dessin d'une manette de jeu vidéo avec une croix directionnelle et deux boutons</title> <!-- description du dessin -->
         <rect x="10" y="20" width="180" height="80" rx="38" fill="#ff7a6b" stroke="#23304a" stroke-width="4"/> <!-- corps corail de la manette -->
@@ -45,7 +45,10 @@
         <circle cx="158" cy="68" r="9" fill="#7be0ad" stroke="#23304a" stroke-width="3"/> <!-- bouton menthe du bas -->
       </svg> <!-- fin du dessin -->
     </button> <!-- fin du bouton -->
-    <span class="bonus" id="bonus" aria-live="polite"></span> <!-- message +100 XP -->
+    <figure class="pokemon" id="pokemon" aria-live="polite"> <!-- zone où le Pokémon apparaît -->
+      <img id="pokemonImage" alt="" hidden> <!-- image du Pokémon -->
+      <figcaption id="pokemonNom"></figcaption> <!-- nom du Pokémon -->
+    </figure> <!-- fin de la zone Pokémon -->
   </div> <!-- fin de la zone manette -->
 </section> <!-- fin de l'accueil -->
 

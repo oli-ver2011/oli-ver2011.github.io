@@ -2,9 +2,7 @@ const badge = document.getElementById("badge"); // le badge de la section contac
 const texteBadge = document.getElementById("badgeTexte"); // le texte du badge
 const manette = document.getElementById("manette"); // la manette cliquable
 const zoneManette = document.querySelector(".manette-zone"); // la zone autour de la manette
-const bonus = document.getElementById("bonus"); // le message +100 XP
 const couleurs = ["#ff7a6b", "#ffd166", "#7be0ad", "#23304a", "#ffffff"]; // couleurs des confettis
-let minuterie; // sert à effacer le message +100 XP
 
 texteBadge.textContent = "🏆 Niveau débloqué : tu as lu tout mon portfolio !"; // on écrit le message du badge
 document.body.classList.add("pret"); // dit au CSS que le JavaScript fonctionne
@@ -20,20 +18,11 @@ function confettis() { // fonction qui lance des confettis
     c.style.setProperty("--dx", Math.cos(angle) * distance + "px"); // déplacement à l'horizontale
     c.style.setProperty("--dy", Math.sin(angle) * distance + "px"); // déplacement à la verticale
     c.style.background = couleurs[i % couleurs.length]; // une couleur à tour de rôle
-    zoneManette.appendChild(c); // on l'ajoute à la page
+    pokemon.appendChild(c); // on l'ajoute à la page
     setTimeout(function () { c.remove(); }, 1000); // on l'enlève après une seconde
   } // fin de la boucle
 } // fin de la fonction
 
-manette.addEventListener("click", function () { // quand on clique sur la manette
-  bonus.textContent = "+100 XP !"; // on affiche le message
-  bonus.classList.remove("pop"); // on enlève l'animation pour pouvoir la relancer
-  void bonus.offsetWidth; // astuce : force le navigateur à redémarrer l'animation
-  bonus.classList.add("pop"); // on lance l'animation
-  confettis(); // on lance les confettis
-  clearTimeout(minuterie); // on annule l'ancien effacement du message
-  minuterie = setTimeout(function () { bonus.textContent = ""; }, 1000); // on efface le message après une seconde
-}); // fin du clic
 
 const aRevele = document.querySelectorAll(".carte, .niveaux li"); // les éléments qui apparaissent en défilant
 aRevele.forEach(function (el, i) { // pour chaque élément
@@ -156,3 +145,49 @@ document.querySelectorAll(".galerie").forEach(function (galerie) { // pour chaqu
   }); // fin de la vérification
 }); // fin des galeries
 
+
+// --- Pokémon surprise (PokéAPI) ---
+const pokemon = document.getElementById("pokemon"); // la zone du Pokémon
+const pokemonImage = document.getElementById("pokemonImage"); // son image
+const pokemonNom = document.getElementById("pokemonNom"); // son nom
+let dernierClic = 0; // sert à ignorer les réponses en retard
+
+async function charger(id) { // télécharge un Pokémon et son image
+  const reponse = await fetch("https://pokeapi.co/api/v2/pokemon/" + id); // on interroge l'API
+  if (!reponse.ok) throw new Error("Erreur " + reponse.status); // l'API a répondu une erreur
+  const donnees = await reponse.json(); // on lit les données
+  const image = new Image(); // l'image est chargée à l'avance
+  image.src = donnees.sprites.other["official-artwork"].front_default || donnees.sprites.front_default; // son adresse
+  await image.decode(); // on attend qu'elle soit prête
+  return { nom: donnees.name, image: image }; // le Pokémon est prêt
+} // fin de charger
+
+function preparer(id) { // met un Pokémon en réserve
+  const promesse = charger(id); // le téléchargement commence tout de suite
+  promesse.catch(function () {}); // une erreur sera traitée au moment du clic
+  return promesse; // on garde la réserve
+} // fin de preparer
+
+let reserve = preparer(25); // Pikachu est prêt dès l'ouverture de la page
+
+manette.addEventListener("click", async function () { // à chaque clic sur la manette
+  const monClic = ++dernierClic; // numéro de ce clic
+  const actuel = reserve; // on prend le Pokémon déjà prêt
+  reserve = preparer(1 + Math.floor(Math.random() * 1025)); // et on prépare le suivant
+  pokemonNom.textContent = "Recherche…"; // visible seulement si la réserve n'est pas encore prête
+
+  try { // on essaie
+    const { nom, image } = await actuel; // immédiat si le chargement est fini
+    if (monClic !== dernierClic) return; // un clic plus récent existe : on abandonne
+    pokemonImage.src = image.src; // on affiche l'image
+    pokemonImage.alt = nom; // description de l'image
+    pokemonImage.hidden = false; // on la rend visible
+    confettis(); // les particules explosent sur le Pokémon
+    pokemonNom.textContent = nom.charAt(0).toUpperCase() + nom.slice(1) + " apparaît !"; // on affiche le nom
+    if (!calme.matches) pokemonImage.animate([{ transform: "scale(0) rotate(-30deg)" }, { transform: "scale(1.15) rotate(5deg)" }, { transform: "none" }], { duration: 500, easing: "ease-out" }); // il bondit
+  } catch (erreur) { // si ça rate (pas d'internet par exemple)
+    if (monClic !== dernierClic) return; // réponse en retard : on l'ignore
+    pokemonImage.hidden = true; // on cache l'ancienne image
+    pokemonNom.textContent = "Le Pokémon s'est enfui… réessaie !"; // message d'erreur
+  } // fin du try
+}); // fin du clic
